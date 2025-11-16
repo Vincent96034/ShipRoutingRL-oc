@@ -1,0 +1,35 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.DS_Store
+
+# Virtual environments
+.venv
+venv
+
+local/
+.secrets
+.env
+
+local*
+artifacts/
+
+# wanbd
+wandb/
+logs/
+residual_analysis/
+tree_viz/
+weight_visualizations/
+feature_importance_viz/
+model_history*
+moe_residual_analysis/
+moe_analysis/
+xgb_cv_residual_analysis/
+
+dev.*
+dev2*
+configs/_archive/

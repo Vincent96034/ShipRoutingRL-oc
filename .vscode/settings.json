@@ -1,0 +1,7 @@
+{   
+    "makefile.configureOnOpen": false,
+    "python.testing.pytestArgs": [
+        "--rootdir","/tests"
+    ]
+}
+  

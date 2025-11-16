@@ -1,0 +1,75 @@
+algo_name: "ppo"
+
+data:
+  version: "1747853979"
+  load_into_memory: true
+  use_chunking: true
+  fixed_features:
+    mean_draught_m: 6.6425
+
+monitoring:
+  log_dir: "logs/sb3_experiments_v2"
+  log_name: "PPO[finetune;voyage45]"
+  wandb_project: ""
+  verbose: 0
+  renderer: "rich"
+  snapshot_freq_episodes: 50
+  save_figs: true
+  save_traj: true
+  renderer_kwargs:
+    ion: false
+
+model:
+  fuel_model_path: "artifacts/fuel_models/xgb_tuned/xgb_model_1748077596.json"
+
+eval:
+  n_eval_envs: 5
+  eval_freq: 10000
+  n_eval_episodes: 5
+  save_best: false
+
+saving:
+  save_model: true
+  checkpoint_freq: 200000
+  artifact_dir: "artifacts/experiments_v2/finetune"
+
+training:
+  total_timesteps: 500000
+
+hyperparameters:
+  policy: "MultiInputPolicy"
+
+env_config:
+  env_type: "base"
+  norm_obs: true
+  norm_reward: true
+  use_batched_physics: true
+  state:
+    min_time: "2023-11-16 06:32:00"
+    max_time: "2023-11-18 20:32:00"
+    voyage_deadline_hours: 21.0
+    max_episode_duration_hours: 60.0
+    destination_threshold_km: 7.0
+    integration_dt_hours: 0.12
+  action:
+    action_space_type: "continuous"
+    main_axis_progress_km: 5.0
+    handler_params:
+      type: "continuous"
+      perpendicular_offset_bounds_km: [-10.0, 10.0]
+      speed_bounds_mps: [5.0, 12.0]
+  reward:
+    fuel_penalty: -1.0
+    time_penalty: -700.0
+    step_penalty: 0.0
+    overdue_penalty: -400.0
+    land_penalty: -900000.0
+    destination_reward: 90000.0
+
+
+# run:
+# python3 scripts/train_agent.py --config_src=configs/experiments_v2/base.yaml
+# 
+
+# start tensorboard:
+# tensorboard --logdir=logs/sb3_experiments

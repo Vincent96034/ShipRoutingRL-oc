@@ -1,0 +1,47 @@
+# logging_config.yaml
+version: 1
+disable_existing_loggers: False
+
+formatters:
+  simple:
+    format: '[%(levelname)s]:%(asctime)s:%(name)s | %(message)s'
+    datefmt: '%Y-%m-%d %H:%M:%S'
+  detailed:
+    format: '%(asctime)s - %(name)s - %(levelname)s - [%(filename)s:%(lineno)d] - %(process)d - %(thread)d - %(message)s'
+    datefmt: '%Y-%m-%d %H:%M:%S'
+
+handlers:
+  console:
+    class: logging.StreamHandler
+    level: DEBUG
+    formatter: simple
+    stream: ext://sys.stdout
+  profiler_file:
+    class: logging.handlers.RotatingFileHandler
+    level: DEBUG
+    formatter: detailed
+    filename: artifacts/benchmarks/profiler/profiler.log
+    maxBytes: 52428800  # 50 MB
+    backupCount: 0
+    encoding: utf-8
+    delay: true
+
+loggers:
+  core.eval:
+    level: INFO
+    handlers: [console]
+    propagate: no
+
+  core:
+    level: INFO
+    handlers: [console]
+    propagate: no
+
+  core.profiler:
+    level: WARNING              
+    handlers: [profiler_file]
+    propagate: no
+
+root:
+  level: INFO
+  handlers: [console] 

@@ -1,0 +1,25 @@
+# The following features are available in the RL simulation.
+
+features:
+    # ship features
+    - "sog_ms"
+    - "sog_ms_3"
+    - "sog_ms_lag_1"
+    - "sog_ms_roll_mean_5"
+    - "mean_draught_m"
+    # waves
+    - "hs"
+    - "tp"
+    - "hs_sw" 
+    - "tp_sw"
+    - "wave_P_along_heading"
+    - "wave_P_cross_heading"
+    - "wave_P_sw_cross_heading"
+    - "wave_P_sw_along_heading"
+    # currents
+    - "current_5m_along_heading"
+    # wind
+    - "wind_along_heading"
+    # environmental features
+    - "ts"
+    - "ps"
